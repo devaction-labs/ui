@@ -96,6 +96,7 @@ Depois rode `ui:skill` e `composer test`.
 - **Tokens, não cores:** `bg-card`, `text-ink`, `border-line`, `bg-ok-bg text-ok-fg` etc. Nunca `bg-red-500` nem `dark:`. O `.dark` no `<html>` troca os tokens.
 - **Ícones:** `<x-ui::icon name="…" />` com nome Hugeicons em kebab-case. Ícone faltando: `php artisan ui:icon {nome}`, nunca SVG desenhado à mão.
 - **Acessibilidade:** `aria-label` em botão só-ícone, `label` em campo, não remover focus ring, status nunca só por cor (sempre texto).
+- **CSP:** cada atributo Alpine leva uma expressão simples, sem `if`, `;`, arrow function, `?.`, globais nem `x-html`; a lógica vai para `resources/js/devaction-ui.js` e arrays entram com `Js::encode()`, não `@js()`. Guarda: `tests/Feature/CspTest.php`.
 - **Traduções:** `__()` com chave em inglês; overrides em `lang/{locale}.json`.
 
 ## 6. Guardas automáticas

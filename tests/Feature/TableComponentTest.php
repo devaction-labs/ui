@@ -141,7 +141,7 @@ test('table follows the flux api: paginate, scroll-to, container class, bleed, s
         ->toContain('td]:top-10')
         ->toContain('font-medium text-ink')
         ->toContain('wire:click="setPage(2')
-        ->toContain('scrollIntoView')
+        ->toContain('$uiScrollTo(')
         ->toContain('#pedidos')
         ->not->toContain('pagination:scroll-to=')
         ->not->toContain('container:class=');

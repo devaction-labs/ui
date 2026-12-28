@@ -175,6 +175,49 @@ document.addEventListener('alpine:init', () => {
     const Alpine = window.Alpine;
 
     Alpine.magic('toast', () => window.DevActionUI.toast);
+    Alpine.magic('uiScrollTo', () => (selector) => document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' }));
+
+    /**
+     * As expressões dos componentes ficam aqui, e não nos atributos, para rodar também no build CSP do Livewire/Alpine.
+     */
+    Alpine.data('uiInput', () => ({
+        revealed: false,
+        copied: false,
+
+        clearInput() {
+            this.$refs.input.value = '';
+            this.$refs.input.dispatchEvent(new Event('input', { bubbles: true }));
+            this.$refs.input.focus();
+        },
+
+        copyText(text) {
+            navigator.clipboard?.writeText(text);
+            this.copied = true;
+            setTimeout(() => (this.copied = false), 1500);
+        },
+    }));
+
+    Alpine.data('uiBanner', () => ({
+        visible: true,
+
+        dismissBanner() {
+            this.visible = false;
+            this.$dispatch('banner-dismissed');
+        },
+    }));
+
+    Alpine.data('uiDangerDialog', (resource = null) => ({
+        typed: '',
+        resource,
+
+        init() {
+            this.$watch('open', (isOpen) => {
+                if (!isOpen) {
+                    this.typed = '';
+                }
+            });
+        },
+    }));
 
     /**
      * x-ui-float="{ placement: 'bottom', align: 'start', gap: 6, offset: 0, match: false, reference: $refs.trigger }"
@@ -396,6 +439,18 @@ document.addEventListener('alpine:init', () => {
             }
 
             this.dismiss(toast.id);
+        },
+
+        collapseLater() {
+            this.$nextTick(() => this.collapse());
+        },
+
+        measure(toast, element) {
+            this.$nextTick(() => (this.heights[toast.id] = element.offsetHeight));
+        },
+
+        percent(toast) {
+            return Math.min(100, toast.progress);
         },
 
         focusStack() {
@@ -645,6 +700,14 @@ document.addEventListener('alpine:init', () => {
 
             if (restoreFocus) {
                 this.trigger()?.focus();
+            }
+        },
+
+        closeOnEscape(event) {
+            if (this.open) {
+                event.preventDefault();
+                event.stopPropagation();
+                this.close(true);
             }
         },
 
@@ -1033,6 +1096,18 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
+        closeOnEscape(event) {
+            if (this.open) {
+                event.preventDefault();
+                event.stopPropagation();
+                this.close(true);
+            }
+        },
+
+        renderSelected(element) {
+            element.innerHTML = this.selectedHtml;
+        },
+
         choose(option) {
             const optionValue = option.dataset.value;
 
@@ -1141,7 +1216,11 @@ document.addEventListener('alpine:init', () => {
             return this.items().some((item) => !item.hasAttribute('data-autocomplete-always'));
         },
 
-        highlight(text) {
+        highlight(element, text) {
+            element.innerHTML = this.highlighted(text);
+        },
+
+        highlighted(text) {
             const escaped = (text ?? '').replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
             const query = this.query.trim();
 
@@ -1161,6 +1240,21 @@ document.addEventListener('alpine:init', () => {
             const escape = (part) => part.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 
             return `${escape(before)}<strong class="font-semibold">${escape(match)}</strong>${escape(after)}`;
+        },
+
+        chooseOnEnter(event) {
+            if (this.open && this.items().length) {
+                event.preventDefault();
+                this.chooseActive();
+            }
+        },
+
+        closeOnEscape(event) {
+            if (this.open) {
+                event.preventDefault();
+                event.stopPropagation();
+                this.open = false;
+            }
         },
 
         typed() {
@@ -1728,6 +1822,11 @@ document.addEventListener('alpine:init', () => {
             this.dragging = this.depth > 0;
         },
 
+        uploadStarted() {
+            this.uploading = true;
+            this.progress = 0;
+        },
+
         drop(event) {
             this.depth = 0;
             this.dragging = false;
@@ -1942,6 +2041,20 @@ document.addEventListener('alpine:init', () => {
             }
 
             this.close(true);
+        },
+
+        closeOnEscape(event) {
+            if (this.open) {
+                event.preventDefault();
+                event.stopPropagation();
+                this.escape();
+            }
+        },
+
+        leaveGroup(name, element) {
+            if (this.activeGroup === name && !element.contains(document.activeElement)) {
+                this.activeGroup = null;
+            }
         },
 
         openGroup(name, focus = false) {
@@ -2830,6 +2943,23 @@ document.addEventListener('alpine:init', () => {
                 if (! inline) {
                     this.open = false;
                 }
+            },
+
+            dismiss() {
+                this.cancel();
+                this.$refs.trigger.focus();
+            },
+
+            closeOnEscape(event) {
+                if (this.open) {
+                    event.stopPropagation();
+                    this.dismiss();
+                }
+            },
+
+            focusTime(key) {
+                this.timeFocus = key;
+                this.$nextTick(() => this.$root.querySelector('[data-time-selected]')?.scrollIntoView({ block: 'center' }));
             },
 
             apply() {

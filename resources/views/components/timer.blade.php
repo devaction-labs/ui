@@ -28,7 +28,7 @@
 @if ($variant === 'mini')
     <div
         data-timer
-        x-data="uiTimer(@js($alpineConfig))"
+        x-data="uiTimer({{ \Illuminate\Support\Js::encode($alpineConfig) }})"
         x-modelable="value"
         {{ $attributes->class(['flex items-center gap-2.5 rounded-xl border border-line bg-card py-2.5 pr-1.5 pl-3']) }}
     >
@@ -43,7 +43,7 @@
 @else
     <div
         data-timer
-        x-data="uiTimer(@js($alpineConfig))"
+        x-data="uiTimer({{ \Illuminate\Support\Js::encode($alpineConfig) }})"
         x-modelable="value"
         {{ $attributes->class(['flex flex-col items-center gap-1.5 rounded-2xl border border-line bg-subtle p-[18px] transition-colors']) }}
         x-bind:class="running && 'border-ok-line! bg-ok-bg!'"

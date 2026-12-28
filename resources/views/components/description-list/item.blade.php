@@ -29,8 +29,8 @@
         @if ($copyable)
             <button
                 type="button"
-                x-data="{ copied: false }"
-                x-on:click="navigator.clipboard?.writeText($el.previousElementSibling.textContent.trim()); copied = true; setTimeout(() => copied = false, 1500)"
+                x-data="uiInput"
+                x-on:click="copyText($el.previousElementSibling.textContent.trim())"
                 x-bind:aria-label="copied ? @js(__('Copied')) : @js(__('Copy :label', ['label' => $label]))"
                 aria-label="{{ __('Copy :label', ['label' => $label]) }}"
                 class="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition hover:bg-wrap hover:text-ink"

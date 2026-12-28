@@ -12,7 +12,7 @@
     'single' => false,
 ])
 
-<div class="relative" x-on:mouseleave="if (activeGroup === @js($name) && ! $el.contains(document.activeElement)) activeGroup = null">
+<div class="relative" x-on:mouseleave="leaveGroup(@js($name), $el)">
     <button
         type="button"
         role="menuitem"

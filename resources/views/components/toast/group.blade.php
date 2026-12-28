@@ -35,11 +35,11 @@
 <section
     data-toast-group
     aria-label="{{ __('Notifications') }}"
-    x-data="uiToastGroup({ max: {{ (int) $max }}, toasts: @js(array_values($toasts)) })"
+    x-data="uiToastGroup({ max: {{ (int) $max }}, toasts: {{ \Illuminate\Support\Js::encode(array_values($toasts)) }} })"
     x-on:mouseenter="expand()"
     x-on:mouseleave="collapse()"
     x-on:focusin="expand()"
-    x-on:focusout="$nextTick(() => collapse())"
+    x-on:focusout="collapseLater()"
     x-on:keydown.alt.t.window.prevent="focusStack()"
     {{ $attributes->class([
         'pointer-events-none fixed z-[60] w-[360px] max-w-[calc(100vw-2rem)]',
@@ -54,7 +54,7 @@
                 tabindex="0"
                 x-bind:role="toast.variant === 'danger' ? 'alert' : 'status'"
                 x-bind:aria-live="toast.variant === 'danger' ? 'assertive' : 'polite'"
-                x-init="$nextTick(() => heights[toast.id] = $el.offsetHeight)"
+                x-init="measure(toast, $el)"
                 x-bind:style="style(toast, index, @js($fromTop))"
                 x-on:keydown.escape.stop="dismiss(toast.id)"
                 x-on:pointerdown="swipeStart(toast, $event)"
@@ -72,7 +72,7 @@
                 x-bind:class="toast.variant === 'danger' ? 'border-risk-line' : 'border-line'"
             >
                 <template x-if="toast.progress !== null">
-                    <span aria-hidden="true" class="absolute inset-y-0 left-0 rounded-l-[14px] transition-[width,background-color] duration-150 ease-linear motion-reduce:transition-none" x-bind:class="toast.progress >= 100 ? 'bg-ok-fg/15' : 'bg-ai/15'" x-bind:style="{ width: Math.min(100, toast.progress) + '%' }"></span>
+                    <span aria-hidden="true" class="absolute inset-y-0 left-0 rounded-l-[14px] transition-[width,background-color] duration-150 ease-linear motion-reduce:transition-none" x-bind:class="toast.progress >= 100 ? 'bg-ok-fg/15' : 'bg-ai/15'" x-bind:style="{ width: percent(toast) + '%' }"></span>
                 </template>
 
                 <template x-if="toast.progress !== null">
@@ -101,9 +101,9 @@
                         role="progressbar"
                         aria-valuemin="0"
                         aria-valuemax="100"
-                        x-bind:aria-valuenow="Math.min(100, toast.progress)"
+                        x-bind:aria-valuenow="percent(toast)"
                         x-bind:class="toast.progress >= 100 ? 'text-ok-fg' : 'text-warn-fg'"
-                        x-text="Math.min(100, Math.round(toast.progress)) + '%'"
+                        x-text="percent(toast).toFixed(0) + '%'"
                     ></span>
                 </template>
 

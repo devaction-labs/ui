@@ -163,7 +163,7 @@
                             x-show="hover !== null"
                             x-cloak
                             class="pointer-events-none absolute top-0 z-10 flex min-w-[170px] flex-col gap-1.5 rounded-[10px] border border-line bg-card px-3 py-2.5 text-[13px] shadow-[0_10px_30px_rgb(24_24_27/0.12)]"
-                            x-data="{ rows: @js($tooltipRows) }"
+                            x-data="{ rows: {{ \Illuminate\Support\Js::encode($tooltipRows) }} }"
                             x-bind:style="hover !== null && { left: rows[hover].left + '%', transform: rows[hover].left > 60 ? 'translateX(calc(-100% - 12px))' : 'translateX(12px)' }"
                         >
                             <template x-if="hover !== null">

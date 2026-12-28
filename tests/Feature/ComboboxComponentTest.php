@@ -32,7 +32,7 @@ test('combobox renders a trigger, search and listbox with options', function () 
 test('combobox with name keeps a hidden input for plain forms', function () {
     expect(Blade::render('<x-ui::combobox name="owner" value="ana"><x-ui::combobox.option value="ana">Ana</x-ui::combobox.option></x-ui::combobox>'))
         ->toMatch('/type="hidden"[^>]*name="owner"[^>]*value="ana"/s')
-        ->toContain("uiCombobox({ value: 'ana', multiple: false, filter: true })");
+        ->toContain('uiCombobox({ value: &quot;ana&quot;, multiple: false, filter: true })');
 });
 
 test('combobox shows errors and disabled options', function () {

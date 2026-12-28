@@ -8,8 +8,8 @@ test('cookie consent offers accept all, necessary only and per category choices'
     expect($html)
         ->toContain('data-cookie-consent')
         ->toContain('aria-label="Aviso de cookies"')
-        ->toContain('uiCookieConsent({ categories: JSON.parse(')
-        ->toContain('\\u0022analytics\\u0022,\\u0022marketing\\u0022')
+        ->toContain('uiCookieConsent({ categories: [')
+        ->toContain('&quot;analytics&quot;,&quot;marketing&quot;')
         ->toContain('force: false })')
         ->toContain('Só necessários')
         ->toContain('Aceitar todos')
@@ -24,7 +24,7 @@ test('cookie consent accepts custom categories and inline placement', function (
     $html = Blade::render('<x-ui::cookie-consent :fixed="false" force :categories="[\'support\' => [\'Suporte\', \'Chat de ajuda.\']]">Texto próprio.</x-ui::cookie-consent>');
 
     expect($html)
-        ->toContain('\\u0022support\\u0022')
+        ->toContain('&quot;support&quot;')
         ->toContain('force: true })')
         ->toContain('Chat de ajuda.')
         ->toContain('Texto próprio.')

@@ -55,10 +55,10 @@
     <div
         data-combobox
         @if ($multiple) data-multiple @endif
-        x-data="uiCombobox({ value: @js($initialValue), multiple: @js((bool) $multiple), filter: @js((bool) $filter) })"
+        x-data="uiCombobox({ value: {{ \Illuminate\Support\Js::encode($initialValue) }}, multiple: @js((bool) $multiple), filter: @js((bool) $filter) })"
         x-modelable="value"
         x-on:click.outside="close()"
-        x-on:keydown.escape="if (open) { $event.preventDefault(); $event.stopPropagation(); close(true) }"
+        x-on:keydown.escape="closeOnEscape($event)"
         {{ $attributes->except(['id', 'class'])->class(['group/combobox relative w-full']) }}
     >
         <button
@@ -82,7 +82,7 @@
                 <span class="min-w-0 flex-1 truncate" x-show="selectedValues().length" x-text="selectedLabel"></span>
                 <span class="shrink-0 rounded-md bg-wrap px-1.5 py-0.5 font-mono text-[11px] text-ink-2" x-show="selectedValues().length > 1" x-text="selectedValues().length"></span>
             @else
-                <span class="flex min-w-0 items-center gap-2 truncate" x-show="selectedLabel" x-html="selectedHtml"></span>
+                <span class="flex min-w-0 items-center gap-2 truncate" x-show="selectedLabel" x-effect="renderSelected($el)"></span>
             @endif
             <span class="min-w-0 flex-1 truncate text-muted" x-show="! selectedValues().length">{{ $placeholder }}</span>
             <x-ui::icon name="arrow-down-01" class="size-4 shrink-0 text-muted transition" x-bind:class="open && 'rotate-180'" />
