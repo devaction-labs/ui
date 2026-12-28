@@ -64,7 +64,7 @@
         x-modelable="value"
         @unless ($inline)
             x-on:click.outside="open && cancel()"
-            x-on:keydown.escape="escape($event)"
+            x-on:keydown.escape="closeOnEscape($event)"
         @endunless
         {{ $attributes->except(['id', 'class'])->class(['relative']) }}
     >

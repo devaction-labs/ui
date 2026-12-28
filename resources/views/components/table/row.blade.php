@@ -51,11 +51,11 @@
                     <button
                         type="button"
                         x-on:click="toggleRow(@js($rowKey))"
-                        x-bind:aria-expanded="Boolean(expanded[@js($rowKey)])"
+                        x-bind:aria-expanded="expanded[@js($rowKey)] ? 'true' : 'false'"
                         aria-label="{{ __('Show details') }}"
                         class="flex size-7 cursor-pointer items-center justify-center rounded-lg text-ink-3 transition hover:bg-wrap hover:text-ink"
                     >
-                        <x-ui::icon name="arrow-right-01" class="size-4 transition-transform" x-bind:class="expanded[@js($rowKey)] && 'rotate-90'" />
+                        <x-ui::icon name="arrow-right-01" class="size-4 transition-transform" x-bind:class="expanded[{{ \Illuminate\Support\Js::from($rowKey) }}] && 'rotate-90'" />
                     </button>
                 </span>
             @endif

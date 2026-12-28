@@ -28,7 +28,7 @@
     x-modelable="open"
     x-on:click="clicked($event)"
     x-on:click.outside="close()"
-    x-on:keydown.escape="escape($event)"
+    x-on:keydown.escape="closeOnEscape($event)"
     x-on:mouseenter="enter()"
     x-on:mouseleave="leave()"
     style="--dropdown-gap: {{ (int) $gap }}px; --dropdown-offset: {{ (int) $offset }}px"

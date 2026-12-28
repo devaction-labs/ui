@@ -28,7 +28,7 @@
     x-data="uiFilterMenu({ value: {{ \Illuminate\Support\Js::encode((object) $value) }} })"
     x-modelable="value"
     x-on:click.outside="close()"
-    x-on:keydown.escape="escapeKey($event)"
+    x-on:keydown.escape="closeOnEscape($event)"
     {{ $attributes->class(['relative inline-flex']) }}
 >
     <button

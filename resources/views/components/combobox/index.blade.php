@@ -58,7 +58,7 @@
         x-data="uiCombobox({ value: {{ \Illuminate\Support\Js::encode($initialValue) }}, multiple: @js((bool) $multiple), filter: @js((bool) $filter) })"
         x-modelable="value"
         x-on:click.outside="close()"
-        x-on:keydown.escape="escape($event)"
+        x-on:keydown.escape="closeOnEscape($event)"
         {{ $attributes->except(['id', 'class'])->class(['group/combobox relative w-full']) }}
     >
         <button

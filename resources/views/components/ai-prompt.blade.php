@@ -43,7 +43,7 @@
 
 <div
     data-ai-prompt
-    x-data="uiPrompt(@js($config))"
+    x-data="uiPrompt({{ \Illuminate\Support\Js::encode($config) }})"
     x-modelable="value"
     {{ $attributes->class(['w-full rounded-[18px] border bg-card transition']) }}
     x-bind:class="overLimit()

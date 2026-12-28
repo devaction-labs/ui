@@ -200,7 +200,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('uiBanner', () => ({
         visible: true,
 
-        dismiss() {
+        dismissBanner() {
             this.visible = false;
             this.$dispatch('banner-dismissed');
         },
@@ -703,7 +703,7 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        escape(event) {
+        closeOnEscape(event) {
             if (this.open) {
                 event.preventDefault();
                 event.stopPropagation();
@@ -1096,7 +1096,7 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        escape(event) {
+        closeOnEscape(event) {
             if (this.open) {
                 event.preventDefault();
                 event.stopPropagation();
@@ -1242,14 +1242,14 @@ document.addEventListener('alpine:init', () => {
             return `${escape(before)}<strong class="font-semibold">${escape(match)}</strong>${escape(after)}`;
         },
 
-        enter(event) {
+        chooseOnEnter(event) {
             if (this.open && this.items().length) {
                 event.preventDefault();
                 this.chooseActive();
             }
         },
 
-        escape(event) {
+        closeOnEscape(event) {
             if (this.open) {
                 event.preventDefault();
                 event.stopPropagation();
@@ -2043,7 +2043,7 @@ document.addEventListener('alpine:init', () => {
             this.close(true);
         },
 
-        escapeKey(event) {
+        closeOnEscape(event) {
             if (this.open) {
                 event.preventDefault();
                 event.stopPropagation();
@@ -2950,7 +2950,7 @@ document.addEventListener('alpine:init', () => {
                 this.$refs.trigger.focus();
             },
 
-            escape(event) {
+            closeOnEscape(event) {
                 if (this.open) {
                     event.stopPropagation();
                     this.dismiss();

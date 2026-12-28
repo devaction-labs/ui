@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Blade;
  * O build CSP do Livewire/Alpine aceita uma expressão por atributo: sem ponto e vírgula, `if`, arrow function,
  * método, template string, `?.`, `??` nem globais; e proíbe x-html. A lógica vai para resources/js/devaction-ui.js.
  */
-const CSP_REFUSED = '/=>|;\s*\S|\?\.|\?\?|`|\.\.\.|\b(?:if|const|let|return|function|new)\b|\w\([^()]*\)\s*\{|(?<![\w$.\'])(?:document|window|navigator|Math|String|JSON|setTimeout)\b/';
+const CSP_REFUSED = '/=>|;\s*\S|\?\.|\?\?|`|\.\.\.|\b(?:if|const|let|return|function|new)\b|\w\([^()]*\)\s*\{|(?<![\w$.\'])(?:document|window|navigator|localStorage|location|Math|String|Number|Boolean|Array|Object|Date|Intl|JSON|parseInt|parseFloat|setTimeout)\b/';
 
 /** Ainda fora do padrão. A lista só diminui: componente novo já nasce compatível. */
 const CSP_PENDING = [
@@ -69,6 +69,29 @@ test('state reaches the components as literals, without JSON.parse', function (s
     'multiple combobox' => '<x-ui::combobox multiple :value="[\'a\', \'b\']" />',
     'danger dialog' => '<x-ui::danger-dialog name="drop" resource="shop" />',
 ]);
+
+test('no skill example outside the pending list renders JSON.parse', function (string $file) {
+    expect(Blade::render((string) file_get_contents($file)))->not->toContain('JSON.parse');
+})->with(function () {
+    $pending = array_map(fn (string $name): string => explode('/', $name)[0], CSP_PENDING);
+    foreach (glob(dirname(__DIR__, 2).'/skill/examples/components/*.blade.php') ?: [] as $file) {
+        if (! preg_match('/<x-ui::(?:'.implode('|', $pending).')\b/', (string) file_get_contents($file))) {
+            yield basename($file, '.blade.php') => [$file];
+        }
+    }
+});
+
+test('the banner action keeps the handlers of the page', function () {
+    expect(Blade::render('<x-ui::banner dismissible action="Ok" x-on:click="dismiss()" />'))
+        ->toContain('x-on:click="dismissBanner()"')
+        ->toContain('x-on:click="dismiss()"');
+});
+
+test('the expandable row compiles its key into every expression', function () {
+    $html = Blade::render('<x-ui::table expandable><x-ui::table.rows><x-ui::table.row key="r1"><x-ui::table.cell>1</x-ui::table.cell><x-slot:detail>2</x-slot:detail></x-ui::table.row></x-ui::table.rows></x-ui::table>');
+
+    expect($html)->not->toContain('@js(')->toContain("expanded['r1'] && 'rotate-90'");
+});
 
 test('array state survives quotes and markup', function () {
     $html = Blade::render('<x-ui::filter-menu :value="$value" />', ['value' => ['tag' => ['"><script>', "d'água"]]]);

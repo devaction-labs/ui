@@ -26,6 +26,6 @@ test('banner action is a link with href or a button carrying wire attributes', f
     expect($html)
         ->toMatch('/<button type="button"[^>]*wire:click="renew"/')
         ->toContain('aria-label="Fechar aviso"')
-        ->toContain('x-on:click="dismiss()"')
+        ->toContain('x-on:click="dismissBanner()"')
         ->toMatch('/data-banner[^>]*mt-2/');
 });

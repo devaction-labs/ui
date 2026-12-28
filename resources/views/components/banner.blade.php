@@ -56,7 +56,7 @@
             @if ($dismissible)
                 <button
                     type="button"
-                    x-on:click="dismiss()"
+                    x-on:click="dismissBanner()"
                     aria-label="{{ __('Dismiss') }}"
                     class="flex size-7 cursor-pointer items-center justify-center rounded-md opacity-70 transition hover:opacity-100"
                 >
