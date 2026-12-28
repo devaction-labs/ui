@@ -97,5 +97,5 @@ test('array state survives quotes and markup', function () {
     $html = Blade::render('<x-ui::filter-menu :value="$value" />', ['value' => ['tag' => ['"><script>', "d'água"]]]);
     preg_match('/x-data="uiFilterMenu\(\{ value: (.*?) \}\)"/', $html, $matches);
 
-    expect(json_decode(html_entity_decode($matches[1]), true))->toBe(['tag' => ['"><script>', "d'água"]]);
+    expect(json_decode(html_entity_decode($matches[1] ?? ''), true))->toBe(['tag' => ['"><script>', "d'água"]]);
 });
