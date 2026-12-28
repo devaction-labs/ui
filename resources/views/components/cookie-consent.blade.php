@@ -31,7 +31,7 @@
     data-cookie-consent
     role="region"
     aria-label="{{ __('Cookie notice') }}"
-    x-data="uiCookieConsent({ categories: @js(array_keys($categories)), force: @js((bool) $force) })"
+    x-data="uiCookieConsent({ categories: {{ \Illuminate\Support\Js::encode(array_keys($categories)) }}, force: @js((bool) $force) })"
     x-show="visible"
     x-cloak
     x-transition.opacity.duration.150ms

@@ -36,7 +36,7 @@
 <div
     data-banner
     role="{{ $variant === 'danger' ? 'alert' : 'status' }}"
-    @if ($dismissible) x-data="{ visible: true }" x-show="visible" @endif
+    @if ($dismissible) x-data="uiBanner" x-show="visible" @endif
     {{ $rootAttributes->class(['flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border px-4 py-2.5 text-sm', $toneClasses]) }}
 >
     <x-ui::icon :name="$icon ?? $defaultIcon" class="size-[18px] shrink-0" />
@@ -56,7 +56,7 @@
             @if ($dismissible)
                 <button
                     type="button"
-                    x-on:click="visible = false; $dispatch('banner-dismissed')"
+                    x-on:click="dismiss()"
                     aria-label="{{ __('Dismiss') }}"
                     class="flex size-7 cursor-pointer items-center justify-center rounded-md opacity-70 transition hover:opacity-100"
                 >

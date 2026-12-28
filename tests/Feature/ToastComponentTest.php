@@ -70,7 +70,7 @@ test('toast group renders the progress toast fill, tile and percentage', functio
 
     expect($html)
         ->toContain("toast.progress >= 100 ? 'bg-ok-fg/15' : 'bg-ai/15'")
-        ->toContain("x-text=\"Math.min(100, Math.round(toast.progress)) + '%'\"")
+        ->toContain("x-text=\"percent(toast).toFixed(0) + '%'\"")
         ->toContain('role="progressbar"');
 });
 

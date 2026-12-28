@@ -26,7 +26,7 @@ test('autocomplete renders a combobox input with grouped suggestions', function 
         ->toContain('data-value="Ecto.Multi e rollback"')
         ->toContain('>30</span>')
         ->toContain('data-search="Dízimos #142"')
-        ->toContain('x-html="highlight(');
+        ->toContain('x-effect="highlight($el, ');
     expect(substr_count($html, 'role="option"'))->toBe(2);
 });
 

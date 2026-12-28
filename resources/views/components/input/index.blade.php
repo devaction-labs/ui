@@ -83,7 +83,7 @@
 @else
 <div
     data-input
-    @if ($needsAlpine) x-data="{ revealed: false, copied: false }" @endif
+    @if ($needsAlpine) x-data="uiInput" @endif
     @class([
         'flex w-full min-w-0 items-center gap-2.5 border transition',
         'has-[input:placeholder-shown]:[&_[data-input-clear]]:hidden' => $clearable,
@@ -122,7 +122,7 @@
         <x-ui::kbd>{{ $kbd }}</x-ui::kbd>
     @endif
     @if ($clearable)
-        <button type="button" aria-label="{{ __('Clear') }}" data-input-clear x-on:click="$refs.input.value = ''; $refs.input.dispatchEvent(new Event('input', { bubbles: true })); $refs.input.focus()" class="-mr-1.5 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition hover:bg-wrap hover:text-ink">
+        <button type="button" aria-label="{{ __('Clear') }}" data-input-clear x-on:click="clearInput()" class="-mr-1.5 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition hover:bg-wrap hover:text-ink">
             <x-ui::icon name="cancel-01" class="size-4" />
         </button>
     @endif
@@ -133,7 +133,7 @@
         </button>
     @endif
     @if ($copyable)
-        <button type="button" x-on:click="navigator.clipboard?.writeText($refs.input.value); copied = true; setTimeout(() => copied = false, 1500)" x-bind:aria-label="copied ? @js(__('Copied')) : @js(__('Copy'))" aria-label="{{ __('Copy') }}" class="-mr-2 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition hover:bg-card hover:text-ink">
+        <button type="button" x-on:click="copyText($refs.input.value)" x-bind:aria-label="copied ? @js(__('Copied')) : @js(__('Copy'))" aria-label="{{ __('Copy') }}" class="-mr-2 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition hover:bg-card hover:text-ink">
             <x-ui::icon name="copy-01" class="size-4" x-show="! copied" />
             <x-ui::icon name="tick-02" class="size-4 text-ok-fg" x-show="copied" x-cloak />
         </button>

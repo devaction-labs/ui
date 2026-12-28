@@ -41,7 +41,7 @@
         x-on:dragover.prevent
         x-on:dragleave.prevent="leave()"
         x-on:drop.prevent="drop($event)"
-        x-on:livewire-upload-start="uploading = true; progress = 0"
+        x-on:livewire-upload-start="uploadStarted()"
         x-on:livewire-upload-progress="progress = $event.detail.progress"
         x-on:livewire-upload-finish="uploading = false"
         x-on:livewire-upload-error="uploading = false"

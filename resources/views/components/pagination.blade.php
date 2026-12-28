@@ -18,7 +18,7 @@
 ])
 
 @php
-    $scrollScript = $scrollTo ? 'document.querySelector('.\Illuminate\Support\Js::from($scrollTo).')?.scrollIntoView({ behavior: \'smooth\' })' : null;
+    $scrollScript = $scrollTo ? '$uiScrollTo('.\Illuminate\Support\Js::from($scrollTo).')' : null;
     $isLengthAware = $paginator instanceof \Illuminate\Contracts\Pagination\LengthAwarePaginator;
     $pageName = $paginator->getPageName();
     $current = $paginator->currentPage();

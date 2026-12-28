@@ -30,7 +30,7 @@
     @endif
 
     <div
-        x-data="{ revealed: false, copied: false, copy() { navigator.clipboard?.writeText(@js($value)); this.copied = true; setTimeout(() => this.copied = false, 1600) } }"
+        x-data="uiInput"
         class="flex h-10 w-full min-w-0 overflow-hidden rounded-[10px] border border-line"
     >
         <output
@@ -54,7 +54,7 @@
         @endif
         <button
             type="button"
-            x-on:click="copy()"
+            x-on:click="copyText(@js($value))"
             x-bind:class="copied ? 'bg-ok-bg text-ok-fg' : 'bg-card text-ink'"
             class="flex shrink-0 cursor-pointer items-center gap-1.5 border-l border-line px-3 text-[13px] font-medium transition"
         >

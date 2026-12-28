@@ -52,8 +52,7 @@
 
     // O estado fica no painel do modal, que envolve o corpo e o rodapé com o botão.
     $modalAttributes = $modalAttributes->merge([
-        'x-data' => '{ typed: \'\', resource: '.\Illuminate\Support\Js::from($resource).' }',
-        'x-init' => "\$watch('open', (isOpen) => { if (! isOpen) typed = '' })",
+        'x-data' => 'uiDangerDialog('.\Illuminate\Support\Js::from($resource).')',
     ]);
 
     [$promptBefore, $promptAfter] = array_pad(explode(':resource', $prompt, 2), 2, '');

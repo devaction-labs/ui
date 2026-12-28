@@ -74,8 +74,7 @@ test('danger dialog asks to type the resource before enabling the destructive bu
         ->toContain('>sge-api</code> para confirmar')
         ->toContain('x-model="typed"')
         ->toContain('x-bind:aria-invalid')
-        ->toMatch('/x-data="\{ typed: &#039;&#039;, resource: &#039;sge-api&#039; \}"/')
-        ->toContain('$watch(&#039;open&#039;');
+        ->toMatch('/x-data="uiDangerDialog\(&#039;sge-api&#039;\)"/');
 
     expect($confirmButton)
         ->toContain('bg-missing text-white')

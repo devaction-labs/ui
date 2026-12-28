@@ -21,8 +21,8 @@ test('timer card renders the formatted time and controls', function () {
 test('running timer starts as running', function () {
     expect(Blade::render('<x-ui::timer running :started-at="1760000000" />'))
         ->toContain('RODANDO')
-        ->toContain('\u0022running\u0022:true')
-        ->toContain('\u0022startedAt\u0022:1760000000');
+        ->toContain('&quot;running&quot;:true')
+        ->toContain('&quot;startedAt&quot;:1760000000');
 });
 
 test('mini timer renders a compact row', function () {

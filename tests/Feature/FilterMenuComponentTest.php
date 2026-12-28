@@ -17,7 +17,7 @@ test('filter menu renders a trigger, groups with submenus and apply actions', fu
 
     expect($html)
         ->toContain('data-filter-menu')
-        ->toContain('uiFilterMenu({ value: JSON.parse(')
+        ->toContain('uiFilterMenu({ value: {')
         ->toContain('x-modelable="value"')
         ->toContain('wire:model.live="filters"')
         ->toContain('aria-haspopup="menu"')

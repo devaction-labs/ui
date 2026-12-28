@@ -56,7 +56,7 @@
     @if ($prefix)
         <span class="shrink-0 font-mono text-xs text-risk-fg">{{ $prefix }}</span>
     @endif
-    <span class="min-w-0 flex-1 truncate" x-html="highlight(@js($label))">{{ $label }}</span>
+    <span class="min-w-0 flex-1 truncate" x-effect="highlight($el, @js($label))">{{ $label }}</span>
     {{ $slot }}
     @if ($kbd)
         <kbd class="ml-auto shrink-0 font-mono text-[11px] text-muted">{{ $kbd }}</kbd>

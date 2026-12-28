@@ -25,10 +25,10 @@
 
 <div
     data-filter-menu
-    x-data="uiFilterMenu({ value: @js((object) $value) })"
+    x-data="uiFilterMenu({ value: {{ \Illuminate\Support\Js::encode((object) $value) }} })"
     x-modelable="value"
     x-on:click.outside="close()"
-    x-on:keydown.escape="if (open) { $event.preventDefault(); $event.stopPropagation(); escape() }"
+    x-on:keydown.escape="escapeKey($event)"
     {{ $attributes->class(['relative inline-flex']) }}
 >
     <button

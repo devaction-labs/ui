@@ -28,7 +28,7 @@ test('date range with time shows start and end slots and duration inline', funct
         ->toContain('role="listbox"')
         ->toContain('Duração')
         ->toContain('intervalos de 30 min')
-        ->toContain('\\u0022time\\u0022:true')
+        ->toContain('&quot;time&quot;:true')
         ->not->toContain('x-ref="trigger"')
         ->not->toContain('Aplicar');
 });

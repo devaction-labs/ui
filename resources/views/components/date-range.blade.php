@@ -60,11 +60,11 @@
 
     <div
         data-date-range
-        x-data="uiDateRange(@js($config))"
+        x-data="uiDateRange({{ \Illuminate\Support\Js::encode($config) }})"
         x-modelable="value"
         @unless ($inline)
-            x-on:click.outside="if (open) cancel()"
-            x-on:keydown.escape="if (open) { $event.stopPropagation(); cancel(); $refs.trigger.focus() }"
+            x-on:click.outside="open && cancel()"
+            x-on:keydown.escape="escape($event)"
         @endunless
         {{ $attributes->except(['id', 'class'])->class(['relative']) }}
     >
@@ -172,7 +172,7 @@
                                     {{ $timeLabel }}
                                     <button
                                         type="button"
-                                        x-on:click="timeFocus = @js($timeKey); $nextTick(() => $root.querySelector('[data-time-selected]')?.scrollIntoView({ block: 'center' }))"
+                                        x-on:click="focusTime(@js($timeKey))"
                                         x-bind:aria-pressed="(timeFocus === @js($timeKey)).toString()"
                                         x-bind:class="timeFocus === @js($timeKey) ? 'border-ink ring-4 ring-ink/10' : 'border-line'"
                                         class="flex h-10 cursor-pointer items-center gap-2 rounded-[10px] border bg-card px-3 font-mono text-[15px] text-ink"
@@ -204,7 +204,7 @@
             <div class="flex flex-wrap items-center gap-2 border-t border-line-soft px-5 py-3.5 text-[13px] text-ink-3">
                 <span x-text="dayCount() ? (dayCount() === 1 ? @js(__('1 day selected')) : @js(__(':count days selected')).replace(':count', dayCount())) : @js(__('Pick the end date'))"></span>
                 @unless ($inline)
-                    <x-ui::button size="sm" class="ml-auto" x-on:click="cancel(); $refs.trigger.focus()">{{ __('Cancel') }}</x-ui::button>
+                    <x-ui::button size="sm" class="ml-auto" x-on:click="dismiss()">{{ __('Cancel') }}</x-ui::button>
                     <x-ui::button size="sm" variant="primary" x-on:click="apply()" x-bind:disabled="! draft.start || ! draft.end">{{ __('Apply') }}</x-ui::button>
                 @endunless
             </div>
